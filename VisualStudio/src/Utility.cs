@@ -193,6 +193,12 @@ namespace Personality
             return path;
         }
 
+        public static GameObject GetPrefab(string name)
+        {
+            GameObject go = Il2CppTLD.AddressableAssets.AssetHelper.SafeLoadAssetAsync<GameObject>(name).WaitForCompletion();
+            return go != null ? go : Resources.Load<GameObject>(name);
+        }
+
         /*
         public static Transform RecursiveFindChild(Transform parent, string childName)
         {

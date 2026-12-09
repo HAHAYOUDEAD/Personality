@@ -283,14 +283,15 @@ namespace Personality
             DirectoryInfo di = new DirectoryInfo(d);
             string fn;
 
-            
+            if (!di.Exists) return;
            
             foreach (var file in di.GetFiles("*.png"))
             {
-                fn = file.Name.StartsWith("GEAR_") ? file.Name : "GEAR_" + file.Name; // add suffix
-                string fnTrunc = fn[0..^4]; // trim last 4 chars
-                GearItem gi = GearItem.LoadGearItemPrefab(fnTrunc);
                 
+                fn = file.Name.StartsWith("GEAR_") ? file.Name : "GEAR_" + file.Name; // add suffix
+                string fnTrunc = fn[0..^4]; // trim last 4 chars which would be ".png"
+                GameObject go = Utility.GetPrefab(fnTrunc);
+                GearItem? gi = go ? go.GetComponent<GearItem>() : null;
                 if (!gi) continue;
 
                 ClothingItem ci = gi.GetComponent<ClothingItem>();
